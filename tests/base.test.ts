@@ -12,7 +12,7 @@ describe("joinBase", () => {
     ["/cvebase/", "/products/mysql/", "/cvebase/products/mysql/"],
     ["/cvebase", "data/latest.json", "/cvebase/data/latest.json"],
     ["cvebase/", "/stats/", "/cvebase/stats/"],
-    ["/cvebase/", "/?product=mysql&range=all", "/cvebase/?product=mysql&range=all"],
+    ["/cvebase/", "/feed/?product=mysql&range=all", "/cvebase/feed/?product=mysql&range=all"],
     ["/cvebase/", "/cve/CVE-2099-1/#refs", "/cvebase/cve/CVE-2099-1/#refs"],
     ["/a/b/", "/feed.xml", "/a/b/feed.xml"],
     ["", "/x/", "/x/"],

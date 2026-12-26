@@ -19,7 +19,7 @@ const sevTotal = Math.max(1, Object.values(stats.bySeverity).reduce((a, b) => a 
 const trendX = stats.trend.map((w) => Date.parse(`${w.week}T00:00:00Z`) / 1000);
 const trendSeries = (["CRITICAL", "HIGH", "MEDIUM", "LOW", "UNSCORED"] as const).map((s) => ({
   label: severityLabel[s],
-  colorVar: s === "UNSCORED" ? "--sev-unscored-border" : `--sev-${s.toLowerCase()}-bg`,
+  colorVar: s === "UNSCORED" ? "--sev-unscored-border" : `--sev-${s.toLowerCase()}-bar`,
   values: stats.trend.map((w) => w.counts[s]),
 }));
 const kpis = [

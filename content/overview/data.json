@@ -1,0 +1,777 @@
+{
+ "checked": "2026-12-26T19:55:03+07:00",
+ "headline": "Oracle Database has a no-login flaw with public exploit code",
+ "summary": "CVE-2026-127507 scores 9.8 and is fixed by the full 15 December 2026 update. On AWS, RDS for MySQL needs patch version 8.4.13.R5 or 9.7.4.R3 to close CVE-2026-114952 (9.1).",
+ "board": [
+  {
+   "n": "Oracle Database",
+   "k": "RDBMS",
+   "s": "x",
+   "l": "Public exploit",
+   "big": "9.8",
+   "u": "CVE-2026-127507",
+   "t": "Full 15 Dec 2026 security update"
+  },
+  {
+   "n": "AWS RDS",
+   "k": "AWS · managed engines",
+   "s": "x",
+   "l": "Critical if MySQL",
+   "big": "9.1",
+   "u": "CVE-2026-114952",
+   "t": "MySQL 8.4.13.R5 · 9.7.4.R3; PG 18.7 · 17.12 · 16.16 · 15.20"
+  },
+  {
+   "n": "SQL Server",
+   "k": "RDBMS",
+   "s": "x",
+   "l": "Critical",
+   "big": "9.8",
+   "u": "CVE-2026-116945",
+   "t": "8 Dec 2026 security update (108 CVEs) or later"
+  },
+  {
+   "n": "MongoDB",
+   "k": "NoSQL · document",
+   "s": "x",
+   "l": "Critical",
+   "big": "9.5",
+   "u": "CVE-2026-118383 (v4)",
+   "t": "9.0.9 · 8.3.18 · 8.0.40 · 7.0.50 (8 Dec)"
+  },
+  {
+   "n": "MySQL",
+   "k": "RDBMS",
+   "s": "x",
+   "l": "Critical",
+   "big": "9.1",
+   "u": "CVE-2026-114952",
+   "t": "8.4.13.1 · 9.7.4.1 (Nov 2026 Oracle update) or later"
+  },
+  {
+   "n": "AWS Aurora",
+   "k": "AWS · PostgreSQL / MySQL",
+   "s": "x",
+   "l": "Critical if Babelfish",
+   "big": "9.8",
+   "u": "CVE-2026-119923",
+   "t": "PG 18.7 · 17.12 · 16.16 · 15.20 (23 Dec); MySQL 3.11.1 or later"
+  },
+  {
+   "n": "Redis",
+   "k": "NoSQL · incl. Valkey",
+   "s": "x",
+   "l": "Exploit reports",
+   "big": "8.8",
+   "u": "CVE-2026-25243",
+   "t": "Redis 8.12.2 · 8.6.10 or your line's 8 Dec build; Valkey 9.2.2 · 9.1.5 · 9.0.9 · 8.1.13 · 8.0.14 · 7.2.17"
+  },
+  {
+   "n": "AWS ElastiCache",
+   "k": "AWS · Valkey / Redis OSS",
+   "s": "h",
+   "l": "High",
+   "big": "8.8",
+   "u": "CVE-2026-136156",
+   "t": "Latest service update on every node-based cluster"
+  },
+  {
+   "n": "PostgreSQL",
+   "k": "RDBMS · incl. EPAS base",
+   "s": "h",
+   "l": "High",
+   "big": "8.8",
+   "u": "CVE-2026-6460",
+   "t": "18.7 · 17.12 · 16.16 · 15.20 (14 is EOL); psqlODBC 18.00.0010"
+  },
+  {
+   "n": "Couchbase",
+   "k": "NoSQL · document",
+   "s": "x",
+   "l": "Critical libraries",
+   "big": "9.6",
+   "u": "CVE-2026-78663 and 21 more",
+   "t": "8.0.4 · 7.6.13"
+  }
+ ],
+ "actions": [
+  {
+   "w": "Now",
+   "l": "",
+   "t": "Oracle Database 19c, 21c, 23ai/26ai",
+   "d": "apply the full 15 December 2026 Critical Security Patch Update. CVE-2026-127507 lets an attacker take over XML Database with no login, and exploit code is public. Release 19.33 or 23.26.4 alone still leaves CVE-2026-127506 (9.9) open. Until patched, limit the listener (TCP 1521) to trusted clients and disable the unused XDB HTTP path. Security firms logged probes from 16 December, but no successful attack was reported as of 17 December."
+  },
+  {
+   "w": "This week",
+   "l": "",
+   "t": "SQL Server",
+   "d": "install the 8 December 2026 security update. It covers 108 CVEs, and earlier updates this autumn fixed CVE-2026-116945 and CVE-2026-67631 (both 9.8), which allow remote code execution with no login."
+  },
+  {
+   "w": "This week",
+   "l": "",
+   "t": "MongoDB",
+   "d": "move to 9.0.9, 8.3.18, 8.0.40 or 7.0.50 (8 December, 40 CVEs). These also include the November fix for CVE-2026-118383 (9.5), which lets unauthenticated requests crash replica set members or, under certain conditions, run code."
+  },
+  {
+   "w": "This week",
+   "l": "",
+   "t": "AWS RDS for MySQL, PostgreSQL and SQL Server",
+   "d": "MySQL: move to 8.4.13.R5 or 9.7.4.R3, because plain 8.4.13 and 9.7.4 still have CVE-2026-114952 (9.1). PostgreSQL: 18.7, 17.12, 16.16 or 15.20. SQL Server: the AWS version list we could read (10 December copy) did not yet show the November or December fixes, so check for newer builds and limit port 1433."
+  },
+  {
+   "w": "This week",
+   "l": "",
+   "t": "MySQL (self-managed)",
+   "d": "move to 8.4.13.1, 9.7.4.1 or later, which carry the November 2026 Oracle update. CVE-2026-114952 (9.1) needs no login and affects 8.4.0–8.4.13, 9.7.0–9.7.4 and 26.10."
+  },
+  {
+   "w": "This week",
+   "l": "",
+   "t": "AWS ElastiCache",
+   "d": "apply the latest service update on every node-based cluster. AWS lists fixes for CVE-2026-136156 (8.8) and CVE-2026-125944 (8.3) across all engine versions, and running a listed engine version is not enough without the service update. Serverless caches are patched automatically."
+  },
+  {
+   "w": "This week",
+   "l": "",
+   "t": "Redis and Valkey (self-managed)",
+   "d": "Redis: 8.12.2, 8.6.10 or the 8 December build of your line; 8.12.2 also fixes a Sentinel flaw that may allow code execution. Lines 8.0 and older are reported to have no fix yet for the ACL bypass. Valkey: 9.2.2, 9.1.5, 9.0.9, 8.1.13, 8.0.14 or 7.2.17. The Canadian Centre for Cyber Security cites open-source reports that CVE-2026-25243 is exploited; CISA does not list it. Limit RESTORE with ACLs, which also reduces exposure to CVE-2026-156562, a Redis crash with no listed fix. If you load valkey-search, limit FT.AGGREGATE to trusted users."
+  },
+  {
+   "w": "Next window",
+   "l": "h",
+   "t": "AWS Aurora",
+   "d": "If Babelfish is enabled, patch now: CVE-2026-119923 (9.8) needs no login. It was fixed in 18.4.1, 17.10.1, 16.14.1 and 15.18.1. Until you are on a fixed version, limit TDS port 1433. Aurora PostgreSQL 18.7, 17.12, 16.16 and 15.20 arrived on 23 December with the November PostgreSQL fixes."
+  },
+  {
+   "w": "Next window",
+   "l": "h",
+   "t": "PostgreSQL, psqlODBC and EDB",
+   "d": "apply 18.7, 17.12, 16.16 or 15.20; PostgreSQL 14 ended with 14.25. These fix 52 CVEs, including CVE-2026-6460 (8.8). Update the psqlODBC driver on application hosts to 18.00.0010 (CVE-2026-159039, 8.1), and connect with sslmode=verify-full. If you run EDB Postgres Enterprise Manager, move it to 10.6.1 (CVE-2026-132660, 9.4). For EPAS, check EDB's advisory for matching builds."
+  },
+  {
+   "w": "Next window",
+   "l": "h",
+   "t": "Couchbase",
+   "d": "move to 8.0.4 or 7.6.13. The November 2026 alerts update bundled Go, Erlang and Java, and Couchbase rates several of them critical (up to 9.6, for example the Go batch with CVE-2026-78663)."
+  }
+ ],
+ "changes": [
+  {
+   "d": "2026-12-26",
+   "t": "Correction, Couchbase: the page said there were no 2026 Server CVEs. The November alerts list critical flaws in bundled components, such as CVE-2026-78663, fixed in 8.0.4 and 7.6.13.",
+   "u": "https://www.couchbase.com/alerts/"
+  },
+  {
+   "d": "2026-12-26",
+   "t": "Correction, Redis: target raised from 8.6.3 to the 8 December security builds, such as 8.12.2 and 8.6.10. Redis gave no CVE numbers for these fixes.",
+   "u": "https://github.com/redis/redis/releases/tag/8.12.2"
+  },
+  {
+   "d": "2026-12-26",
+   "t": "First run on official CVE.org and CISA feeds. Targets raised for SQL Server, MongoDB, Valkey and ElastiCache.",
+   "u": ""
+  },
+  {
+   "d": "2026-12-24",
+   "t": "PostgreSQL: eight CVEs in the psqlODBC driver (CVE-2026-159032 to CVE-2026-159039), fixed in 18.00.0010. The server itself is not affected.",
+   "u": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-f5r8-8qp3-3jpr"
+  },
+  {
+   "d": "2026-12-23",
+   "t": "Aurora PostgreSQL: 18.7, 17.12, 16.16, 15.20 and 14.25 are available, with fixes such as CVE-2026-116317.",
+   "u": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-18-7-17-12-16-16-15-20-14-25/"
+  },
+  {
+   "d": "2026-12-23",
+   "t": "Valkey: CVE-2026-158720, a valkey-search query can crash the server; no fixed release found.",
+   "u": "https://www.cve.org/CVERecord?id=CVE-2026-158720"
+  },
+  {
+   "d": "2026-12-21",
+   "t": "Redis: CVE-2026-156562, Vector Sets crash for logged-in users, no listed fix.",
+   "u": "https://www.cve.org/CVERecord?id=CVE-2026-156562"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "RDS for MySQL: 8.4.13.R5 and 9.7.4.R3 fix CVE-2026-114952 and six others.",
+   "u": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "Oracle: exploit code for CVE-2026-127507 became public.",
+   "u": "https://censys.com/advisory/cve-2026-127507/"
+  },
+  {
+   "d": "2026-12-15",
+   "t": "Oracle: December update fixes three Database flaws, CVE-2026-127506 (9.9), CVE-2026-127507 (9.8) and CVE-2026-127508 (7.1).",
+   "u": "https://www.oracle.com/security-alerts/cspudec2026.html"
+  },
+  {
+   "d": "2026-12-14",
+   "t": "Valkey: eight CVEs published, including CVE-2026-125944; AWS lists ElastiCache fixes.",
+   "u": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/cve.html"
+  },
+  {
+   "d": "2026-12-08",
+   "t": "SQL Server: 108 CVEs in the December security update, including CVE-2026-142762.",
+   "u": "https://support.microsoft.com/kb/5136060"
+  },
+  {
+   "d": "2026-12-08",
+   "t": "MongoDB: 40 CVEs fixed in 9.0.9, 8.3.18, 8.0.40 and 7.0.50, including CVE-2026-147581 and CVE-2026-141644.",
+   "u": "https://www.cve.org/CVERecord?id=CVE-2026-141618"
+  }
+ ],
+ "notes": "MongoDB's release notes could not be read today, and the AWS ElastiCache CVE page was a 15 December copy.",
+ "rows": [
+  {
+   "e": "Oracle Database",
+   "c": "RDBMS",
+   "id": "CVE-2026-127507",
+   "d": "XML Database takeover with no login; exploit code published 16 December, probing seen, no successful attack reported as of 17 December",
+   "k": "XML Database",
+   "v": 9.8,
+   "f": "Dec 2026 update (19.33, 23.26.4, 21c patch)",
+   "p": "15 Dec 2026",
+   "x": "Public exploit"
+  },
+  {
+   "e": "Oracle Database",
+   "c": "RDBMS",
+   "id": "CVE-2026-127506",
+   "d": "Any account with Create Session can attack Oracle Text over Oracle Net; also affects 19.33 and 23.26.4",
+   "k": "Oracle Text",
+   "v": 9.9,
+   "f": "Full Dec 2026 update",
+   "p": "15 Dec 2026"
+  },
+  {
+   "e": "Oracle Database",
+   "c": "RDBMS",
+   "id": "CVE-2026-114822",
+   "d": "Access control bypass lets a low-privileged account take over the database; affects 23.4.0–23.26.4",
+   "k": "RDBMS",
+   "v": 9.9,
+   "f": "Nov 2026 update",
+   "p": "17 Nov 2026"
+  },
+  {
+   "e": "SQL Server",
+   "c": "RDBMS",
+   "id": "CVE-2026-116945",
+   "d": "Heap overflow allows remote code execution with no login; affects 2017 to 2025",
+   "k": "Database engine",
+   "v": 9.8,
+   "f": "Nov 2026 security update; the 8 Dec update supersedes it",
+   "p": "10 Nov 2026"
+  },
+  {
+   "e": "SQL Server",
+   "c": "RDBMS",
+   "id": "CVE-2026-67631",
+   "d": "Heap overflow allows remote code execution with no login",
+   "k": "Database engine",
+   "v": 9.8,
+   "f": "Sep 2026 security update",
+   "p": "8 Sep 2026"
+  },
+  {
+   "e": "SQL Server",
+   "c": "RDBMS",
+   "id": "CVE-2026-67643",
+   "d": "Heap overflow allows remote code execution with no login; affects 2022 and 2025",
+   "k": "Database engine",
+   "v": 9.8,
+   "f": "Sep 2026 security update",
+   "p": "8 Sep 2026"
+  },
+  {
+   "e": "SQL Server",
+   "c": "RDBMS",
+   "id": "CVE-2026-54118",
+   "d": "Unsafe deserialization allows remote code execution with no login; affects 2016 to 2025",
+   "k": "Database engine",
+   "v": 9.8,
+   "f": "Jul 2026 security update",
+   "p": "14 Jul 2026"
+  },
+  {
+   "e": "MySQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-114952",
+   "d": "Unauthenticated network attacker can read, change or delete critical data; one proof-of-concept repository listed",
+   "k": "Client programs",
+   "v": 9.1,
+   "f": "8.4.13.1, 9.7.4.1 (Nov 2026 update); affects 8.4.0–8.4.13, 9.7.0–9.7.4, 26.10",
+   "p": "17 Nov 2026",
+   "x": "Public PoC"
+  },
+  {
+   "e": "AWS RDS",
+   "c": "AWS",
+   "id": "CVE-2026-114952",
+   "d": "RDS for MySQL: the no-login MySQL flaw is still present in plain 8.4.13 and 9.7.4",
+   "k": "RDS for MySQL",
+   "v": 9.1,
+   "f": "8.4.13.R5, 9.7.4.R3",
+   "p": "16 Dec 2026",
+   "x": "Public PoC"
+  },
+  {
+   "e": "MongoDB",
+   "c": "NoSQL",
+   "id": "CVE-2026-118383",
+   "d": "Unauthenticated use-after-free on replica set members can crash the server or run code; one proof-of-concept repository listed",
+   "k": "Replication",
+   "v": 9.5,
+   "v4": 1,
+   "f": "9.0.7, 8.3.16, 8.0.37, 7.0.48, 6.0.30, 5.0.35, 4.4.32",
+   "p": "10 Nov 2026",
+   "x": "Public PoC"
+  },
+  {
+   "e": "MongoDB",
+   "c": "NoSQL",
+   "id": "CVE-2025-14847",
+   "d": "MongoBleed: memory leak without login, exploited since December 2025",
+   "k": "Network layer",
+   "v": 8.7,
+   "v4": 1,
+   "f": "Included in the current builds above",
+   "p": "Dec 2025",
+   "x": "Exploited (CISA KEV)"
+  },
+  {
+   "e": "Redis",
+   "c": "NoSQL",
+   "id": "CVE-2026-156562",
+   "d": "Logged-in user can crash the server with a crafted Vector Sets restore; affects 8.0.0–8.12.2",
+   "k": "Vector Sets",
+   "v": 7.1,
+   "v4": 1,
+   "f": "None listed; limit RESTORE",
+   "p": "21 Dec 2026"
+  },
+  {
+   "e": "Redis",
+   "c": "NoSQL",
+   "id": "8 Dec 2026 fix",
+   "d": "Sentinel config injection that may allow code execution (8.12 line), plus an ACL bypass; Redis gave no CVE numbers",
+   "k": "Sentinel, ACL",
+   "v": null,
+   "f": "8.12.2, 8.6.10 or the 8 Dec build of your line",
+   "p": "8 Dec 2026"
+  },
+  {
+   "e": "Redis",
+   "c": "NoSQL",
+   "id": "CVE-2026-158720",
+   "d": "Long expressions in FT.AGGREGATE crash the server; affects valkey-search 1.1.0–1.3.0",
+   "k": "valkey-search module",
+   "v": 7.5,
+   "f": "No fixed release found",
+   "p": "23 Dec 2026"
+  },
+  {
+   "e": "AWS ElastiCache",
+   "c": "AWS",
+   "id": "CVE-2026-136156",
+   "d": "Heap overflow in cluster-mode PUBLISH handling; applies to every ElastiCache engine from Redis OSS 4.0 to Valkey 9.1",
+   "k": "Valkey / Redis OSS",
+   "v": 8.8,
+   "f": "Latest service update; Serverless is automatic",
+   "p": "24 Nov 2026"
+  },
+  {
+   "e": "AWS ElastiCache",
+   "c": "AWS",
+   "id": "CVE-2026-125944",
+   "d": "Sentinel message flaw in the December Valkey batch of eight fixes; AWS lists it for all engine versions",
+   "k": "Valkey / Redis OSS",
+   "v": 8.3,
+   "f": "Latest service update; self-managed Valkey 9.2.2, 9.1.5, 9.0.9, 8.1.13, 8.0.14, 7.2.17",
+   "p": "14 Dec 2026"
+  },
+  {
+   "e": "SQL Server",
+   "c": "RDBMS",
+   "id": "CVE-2026-142762",
+   "d": "Remote code execution through an untrusted search path, no login needed; part of the 108-CVE December batch",
+   "k": "SQL Server",
+   "v": 8.8,
+   "f": "2017: 14.0.2160.6 / 14.0.3580.5; 2019: 15.0.2220.5 / 15.0.4520.7; 2022: 16.0.1230.4 / 16.0.4335.5; 2025: 17.0.1165.4 / 17.0.5075.4 (GDR / CU)",
+   "p": "8 Dec 2026"
+  },
+  {
+   "e": "MongoDB",
+   "c": "NoSQL",
+   "id": "CVE-2026-147581",
+   "d": "Diagnostic command can be reached without login",
+   "k": "Diagnostics",
+   "v": 7.5,
+   "f": "8.0.39, 7.0.49",
+   "p": "8 Dec 2026"
+  },
+  {
+   "e": "MongoDB",
+   "c": "NoSQL",
+   "id": "CVE-2026-141644",
+   "d": "Unauthenticated remote crash while parsing X.509 names",
+   "k": "TLS",
+   "v": 7.5,
+   "f": "9.0.9, 8.3.18",
+   "p": "8 Dec 2026"
+  },
+  {
+   "e": "PostgreSQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-145783",
+   "d": "pgAdmin 4 server mode with Kerberos: login succeeds without a ticket",
+   "k": "pgAdmin 4, not the server",
+   "v": 9.1,
+   "f": "pgAdmin 9.20",
+   "p": "10 Dec 2026"
+  },
+  {
+   "e": "PostgreSQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-141488",
+   "d": "EDB AIDB MCP endpoint accepts any password under some pg_hba.conf rules",
+   "k": "EDB AIDB, not the server",
+   "v": 9.2,
+   "f": "AIDB 7.9.0",
+   "p": "4 Dec 2026",
+   "v4": 1
+  },
+  {
+   "e": "PostgreSQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-159039",
+   "d": "psqlODBC cursor memory errors; a hostile server or a user who can change tables may crash the application or alter its memory; one of eight CVEs",
+   "k": "psqlODBC driver, not the server",
+   "v": 8.1,
+   "f": "psqlODBC 18.00.0010",
+   "p": "24 Dec 2026"
+  },
+  {
+   "e": "Couchbase",
+   "c": "NoSQL",
+   "id": "Nov 2026 alerts",
+   "d": "Critical flaws in bundled Go, Erlang and certificate components; affects 8.0.3 and 7.6.12",
+   "k": "Bundled components",
+   "v": 9.6,
+   "f": "8.0.4, 7.6.13",
+   "p": "Nov 2026"
+  },
+  {
+   "e": "SQL Server",
+   "c": "RDBMS",
+   "id": "CVE-2019-1068",
+   "d": "Old remote code execution flaw added to CISA's known-exploited list on 26 August 2026",
+   "k": "Database engine",
+   "v": null,
+   "f": "July 2019 security update",
+   "p": "2019",
+   "x": "Exploited (CISA KEV)"
+  },
+  {
+   "e": "PostgreSQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-132660",
+   "d": "EDB Postgres Enterprise Manager: low-privilege user can run SQL as superuser",
+   "k": "EDB PEM, not the server",
+   "v": 9.4,
+   "v4": 1,
+   "f": "PEM 10.6.1",
+   "p": "20 Nov 2026",
+   "x": "Public PoC"
+  },
+  {
+   "e": "AWS Aurora",
+   "c": "AWS",
+   "id": "CVE-2026-119922",
+   "d": "Babelfish for PostgreSQL privilege escalation",
+   "k": "Babelfish",
+   "v": 8.8,
+   "f": "See AWS bulletin 2026-165",
+   "p": "Nov 2026"
+  },
+  {
+   "e": "MongoDB",
+   "c": "NoSQL",
+   "id": "CVE-2026-120814",
+   "d": "Sharding state replay lets a shard administrator create a persistent cluster root user",
+   "k": "Sharding",
+   "v": 7.2,
+   "f": "9.0.7, 8.3.16, 8.0.37",
+   "p": "10 Nov 2026"
+  },
+  {
+   "e": "MongoDB",
+   "c": "NoSQL",
+   "id": "CVE-2026-120815",
+   "d": "Unauthenticated party with local host access can gain admin privileges with auth enabled",
+   "k": "Authorization",
+   "v": 8.4,
+   "f": "9.0.7, 8.3.16, 8.0.37, 7.0.48",
+   "p": "10 Nov 2026",
+   "x": "Public PoC"
+  },
+  {
+   "e": "MongoDB",
+   "c": "NoSQL",
+   "id": "CVE-2026-82067",
+   "d": "Case-sensitivity handling flaw grants unauthenticated administrative access",
+   "k": "Authentication",
+   "v": 8.1,
+   "f": "7.0.41, 8.0.30, 8.3.9",
+   "p": "Sep 2026"
+  },
+  {
+   "e": "MongoDB",
+   "c": "NoSQL",
+   "id": "CVE-2026-11933",
+   "d": "Use-after-free in server-side JavaScript engine converting BSON to arrays",
+   "k": "MozJS",
+   "v": null,
+   "f": "8.3.4",
+   "p": "Jun 2026"
+  },
+  {
+   "e": "Redis",
+   "c": "NoSQL",
+   "id": "CVE-2026-25243",
+   "d": "RESTORE command fails to validate serialized values, enabling remote code execution",
+   "k": "RESTORE",
+   "v": 8.8,
+   "f": "8.6.3 (OSS); Valkey also affected",
+   "p": "5 May 2026",
+   "x": "Exploited (reported)"
+  },
+  {
+   "e": "Redis",
+   "c": "NoSQL",
+   "id": "CVE-2026-23479",
+   "d": "Use-after-free in unblock-client flow may lead to remote code execution",
+   "k": "Core",
+   "v": 8.8,
+   "f": "8.6.3 (OSS); Valkey also affected",
+   "p": "5 May 2026"
+  },
+  {
+   "e": "Redis",
+   "c": "NoSQL",
+   "id": "CVE-2026-81934",
+   "d": "Use-after-free in TLS pending-data processing; Redis rates High (CVSS v4 7.5), CVE record lists 9.8",
+   "k": "TLS",
+   "v": 9.8,
+   "f": "See Redis advisory",
+   "p": "28 Aug 2026"
+  },
+  {
+   "e": "Redis",
+   "c": "NoSQL",
+   "id": "CVE-2026-23631",
+   "d": "Lua use-after-free on replicas with replica-read-only disabled",
+   "k": "Lua",
+   "v": 6.1,
+   "v4": 1,
+   "f": "6.2.22, 7.2.14, 7.4.9, 8.2.6, 8.4.3, 8.6.3",
+   "p": "5 May 2026"
+  },
+  {
+   "e": "AWS ElastiCache",
+   "c": "AWS",
+   "id": "CVE-2026-25243",
+   "d": "Upstream Redis RESTORE flaw addressed in ElastiCache Valkey and Redis OSS engine versions",
+   "k": "Valkey / Redis OSS",
+   "v": 8.8,
+   "f": "Latest service update per engine; Serverless auto-patched",
+   "p": "May 2026",
+   "x": "Exploited (reported)"
+  },
+  {
+   "e": "AWS ElastiCache",
+   "c": "AWS",
+   "id": "CVE-2026-25589",
+   "d": "RESTORE invalid memory access with RedisBloom module, also addressed by ElastiCache",
+   "k": "Valkey / Redis OSS",
+   "v": 7.7,
+   "v4": 1,
+   "f": "Latest service update per engine",
+   "p": "May 2026"
+  },
+  {
+   "e": "AWS Aurora",
+   "c": "AWS",
+   "id": "CVE-2026-119923",
+   "d": "Babelfish TDS handshake memory-safety issue; remote and unauthenticated",
+   "k": "Babelfish for Aurora PostgreSQL",
+   "v": 9.8,
+   "f": "18.4.1, 17.10.1, 16.14.1, 15.18.1, 14.23.1 (or listed patch levels)",
+   "p": "6 Nov 2026"
+  },
+  {
+   "e": "AWS Aurora",
+   "c": "AWS",
+   "id": "CVE-2026-119924",
+   "d": "Babelfish TDS RPC handling lets an authenticated user read process memory or cause DoS",
+   "k": "Babelfish for Aurora PostgreSQL",
+   "v": 8.1,
+   "f": "18.4.1, 17.10.1, 16.14.1, 15.18.1, 14.23.1 (or listed patch levels)",
+   "p": "6 Nov 2026"
+  },
+  {
+   "e": "AWS Aurora",
+   "c": "AWS",
+   "id": "CVE-2026-11400",
+   "d": "AWS Advanced JDBC Wrapper (and Go Wrapper, CVE-2026-11401) allows escalation to rds_superuser",
+   "k": "Client wrappers",
+   "v": null,
+   "f": "Updated AWS Advanced JDBC / Go Wrapper",
+   "p": "5 Jun 2026"
+  },
+  {
+   "e": "AWS RDS / Aurora",
+   "c": "AWS",
+   "id": "CVE-2026-3494",
+   "d": "Audit plugin comment handling bypass in MySQL and MariaDB engines",
+   "k": "Audit plugin",
+   "v": null,
+   "f": "Aurora MySQL 2.12.6, 3.04.6, 3.10.3, 3.11.1; RDS MySQL 8.0.45, 8.4.8; RDS MariaDB 10.6.25, 10.11.16, 11.4.10, 11.8.6",
+   "p": "3 Mar 2026"
+  },
+  {
+   "e": "PostgreSQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-6460",
+   "d": "Authenticated type confusion leading to code execution; lead fix of the 52-CVE release",
+   "k": "Core server",
+   "v": 8.8,
+   "f": "18.7, 17.12, 16.16, 15.20, 14.25",
+   "p": "12 Nov 2026"
+  },
+  {
+   "e": "PostgreSQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-116317",
+   "d": "ts_rank_cd() heap buffer overflow may execute arbitrary code",
+   "k": "Full-text search",
+   "v": 8.8,
+   "f": "18.7, 17.12, 16.16, 15.20",
+   "p": "12 Nov 2026"
+  },
+  {
+   "e": "PostgreSQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-116309",
+   "d": "plperl blessed-reference type confusion may execute arbitrary code",
+   "k": "plperl",
+   "v": 8.8,
+   "f": "18.7, 17.12, 16.16, 15.20",
+   "p": "12 Nov 2026"
+  },
+  {
+   "e": "PostgreSQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-14664",
+   "d": "Regular-expression heap buffer overflow executes arbitrary code",
+   "k": "Regex",
+   "v": 8.8,
+   "f": "18.6, 17.11, 16.15, 15.19, 14.24",
+   "p": "13 Aug 2026"
+  },
+  {
+   "e": "PostgreSQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-6476",
+   "d": "pg_createsubscriber allows SQL injection via subscription name",
+   "k": "Logical replication",
+   "v": 7.2,
+   "f": "18.4, 17.10",
+   "p": "14 May 2026"
+  },
+  {
+   "e": "PostgreSQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-2005",
+   "d": "pgcrypto heap buffer overflow executes arbitrary code",
+   "k": "pgcrypto",
+   "v": 8.8,
+   "f": "18.2, 17.8, 16.12, 15.16, 14.21",
+   "p": "12 Feb 2026"
+  },
+  {
+   "e": "Oracle Database",
+   "c": "RDBMS",
+   "id": "Oct 2026 CPU",
+   "d": "13 new Database patches; 3 remotely exploitable without authentication",
+   "k": "Database Server",
+   "v": 8.8,
+   "f": "October 2026 CPU",
+   "p": "20 Oct 2026"
+  },
+  {
+   "e": "Oracle Database",
+   "c": "RDBMS",
+   "id": "CVE-2026-47046",
+   "d": "Remotely exploitable without authentication over Oracle Net; affects 23.4–23.26.2",
+   "k": "RDBMS / Oracle Net",
+   "v": 8.2,
+   "f": "July 2026 CPU",
+   "p": "21 Jul 2026"
+  },
+  {
+   "e": "MySQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-60145",
+   "d": "Optimizer vulnerability in MySQL Server and Cluster",
+   "k": "Server: Optimizer",
+   "v": null,
+   "f": "8.4.11, 9.7.2",
+   "p": "21 Jul 2026"
+  },
+  {
+   "e": "MySQL",
+   "c": "RDBMS",
+   "id": "CVE-2026-21948",
+   "d": "High-privileged network attacker can crash the server",
+   "k": "Server: Optimizer",
+   "v": 4.9,
+   "f": "8.0.45, 8.4.8, 9.6.0",
+   "p": "20 Jan 2026"
+  },
+  {
+   "e": "SQL Server",
+   "c": "RDBMS",
+   "id": "CVE-2026-21262",
+   "d": "Low-privileged user escalates to sysadmin over the network; publicly disclosed zero-day",
+   "k": "Access control",
+   "v": 8.8,
+   "f": "March 2026 security update",
+   "p": "10 Mar 2026",
+   "x": "Publicly disclosed"
+  },
+  {
+   "e": "SQL Server",
+   "c": "RDBMS",
+   "id": "CVE-2026-26116",
+   "d": "SQL injection lets an authorized attacker elevate privileges",
+   "k": "Engine",
+   "v": null,
+   "f": "March 2026 security update",
+   "p": "10 Mar 2026"
+  },
+  {
+   "e": "SQL Server",
+   "c": "RDBMS",
+   "id": "CVE-2026-47296",
+   "d": "Elevation of privilege",
+   "k": "Engine",
+   "v": null,
+   "f": "July 2026 security update",
+   "p": "14 Jul 2026"
+  }
+ ]
+}

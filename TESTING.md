@@ -1,6 +1,6 @@
 # Demo testing checklist
 
-A click-through checklist for the demo stage. All data is generated: CVE IDs are
+A click-through checklist for the demo stage. The home page shows real, reviewed data. On every other page all data is generated: CVE IDs are
 `CVE-2099-*` and descriptions start with `[DEMO]`. None of it is a real vulnerability.
 
 ## Setup
@@ -39,17 +39,28 @@ The IDs stay the same for the default seed, whenever you generate. Open them at 
 | Unconfirmed (keyword-only) match | CVE-2099-10014 |
 | KEV with a due date still in the future | the 4th-newest CVE (CRIT, KEV, published a few hours ago) |
 
-## Everywhere (check on two or three pages)
+## Everywhere except the home page (check on two or three pages)
 
 - [ ] A yellow banner at the top says **"Demo data — not real vulnerabilities"**, and the tab title starts with `[DEMO]`.
 - [ ] The header shows **"Data updated 3 h ago"** with a green dot. Clicking it opens Status.
 - [ ] The moon button toggles dark mode. Reload: the choice is remembered, with no flash of the wrong theme.
-- [ ] Severity colours are the same everywhere: Critical = dark red/pink, High = orange, Medium = yellow, Low = green, None = grey, Awaiting analysis = dashed outline.
+- [ ] Severity badges are the same everywhere: Critical = red on pink, High = brown on amber, Medium/Low/None = grey, Awaiting analysis = dashed outline. Bars and charts use stronger tones.
 - [ ] At phone width (≈375 px, e.g. browser dev tools), nothing scrolls sideways and the nav scrolls horizontally.
   - [ ] On the feed, "Filters" opens and closes the filter panel.
 - [ ] Hovering a relative time ("2 d ago") shows the full date in Asia/Jakarta time (UTC+7).
 
-## Feed (`/`)
+## Overview (`/`)
+
+- [ ] No demo banner. The top shows the most urgent issue, the last check time, and how many engines need urgent patching.
+- [ ] If the check is over 36 hours old, an amber warning says so.
+- [ ] Selecting an engine under "Status by engine" jumps to the search with that engine chosen.
+- [ ] Search, **Priority** / **Last 30 days**, the engine and risk dropdowns, and "Show more" change the list and the count.
+- [ ] Patch plan items open and close. "Show older changes" shows the rest.
+- [ ] Selecting a vendor jumps to its CVEs in the 30-day list, with the same count.
+- [ ] The footer links to the other pages, labelled as demo data.
+- [ ] An old link such as `/?product=mysql&range=all` opens the feed with that filter.
+
+## Feed (`/feed/`)
 
 - [ ] Newest first, with a heading count such as "108 CVEs · last 30 days".
 - [ ] Each row shows:

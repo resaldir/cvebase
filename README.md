@@ -2,7 +2,7 @@
 
 A daily-refreshed tracker for CVEs that affect database products: engines, tooling and drivers. It is a static site with no server and no database, built with Astro and deployed to GitHub Pages.
 
-> **Demo stage.** The site currently runs on generated demo data (`CVE-2099-*`, `[DEMO]`). None of it is a real vulnerability. Real data collection is BRIEF.md phase 1.
+> **Demo stage.** The home page shows a real, reviewed snapshot from `content/overview/`. Every other page runs on generated demo data (`CVE-2099-*`, `[DEMO]`), which is not real vulnerabilities. Real data collection is BRIEF.md phase 1.
 
 ## Quick start
 
