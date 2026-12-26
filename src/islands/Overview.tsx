@@ -25,6 +25,8 @@ type Props = {
   recent: RecentItem[];
   /** Formatted check time, made at build time so server and client text agree. */
   checkedLabel: string;
+  /** The same for the 30-day list, which updates on its own. */
+  recentLabel: string;
   /** Build time; replaced by the visitor's clock after mount. */
   builtAt: number;
 };
@@ -55,7 +57,8 @@ function Linked({ text }: { text: string }) {
 
 function BoardRow({ item, onSelect }: { item: BoardItem; onSelect: () => void }) {
   const score = /^\d+\.\d$/.test(item.big) ? Number(item.big) : null;
-  const label = <Badge tone={item.s}>{item.l}</Badge>;
+  const tone = item.s === "m" ? "" : item.s;
+  const label = <Badge tone={tone}>{item.l}</Badge>;
   return (
     <div class="row st">
       <div>
@@ -71,7 +74,7 @@ function BoardRow({ item, onSelect }: { item: BoardItem; onSelect: () => void })
         {score === null ? (
           label
         ) : /^(Critical|High)/.test(item.l) ? (
-          <Badge tone={item.s}>{`${item.l} · ${item.big}`}</Badge>
+          <Badge tone={tone}>{`${item.l} · ${item.big}`}</Badge>
         ) : (
           <>
             <Badge tone={scoreTone(score)}>{`${scoreWord(score)} · ${item.big}`}</Badge>
@@ -136,7 +139,7 @@ function PlanItem({ action }: { action: Action }) {
   );
 }
 
-export default function Overview({ data, recent, checkedLabel, builtAt }: Props) {
+export default function Overview({ data, recent, checkedLabel, recentLabel, builtAt }: Props) {
   const [now, setNow] = useState(builtAt);
   const [mode, setMode] = useState<Mode>("key");
   const [q, setQ] = useState("");
@@ -189,12 +192,15 @@ export default function Overview({ data, recent, checkedLabel, builtAt }: Props)
         <p class="sum">{data.summary}</p>
         {stale && (
           <p class="warn" role="alert">
-            {`The daily check has not run since ${checkedLabel}, so newer issues may be missing.`}
+            {`The review on this page is from ${checkedLabel}, so newer issues may be missing from it. The 30-day CVE list is from ${recentLabel}.`}
           </p>
         )}
         <div class="meta">
           <span>
-            Last checked <b>{checkedLabel}</b>
+            Last reviewed <b>{checkedLabel}</b>
+          </span>
+          <span>
+            CVE list updated <b>{recentLabel}</b>
           </span>
           <span>
             <b>{`${data.board.filter((b) => b.s === "x").length} of ${data.board.length}`}</b>{" "}

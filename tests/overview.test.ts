@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { loadOverview, loadRecent, loadSources } from "../src/lib/overview/load";
+import { loadFeed, loadOverview, loadSources } from "../src/lib/overview/load";
 import {
   filterRows,
   isStale,
@@ -12,25 +12,37 @@ import {
   vendorOf,
   vendorQuery,
 } from "../src/lib/overview/logic";
+import { BoardItem, RecentItem } from "../src/lib/schemas/overview";
 
 const none = { q: "", engine: "", risk: "" } as const;
 
 describe("overview content", () => {
   test("committed files match the schemas", () => {
     expect(loadOverview().board.length).toBeGreaterThan(0);
-    expect(loadRecent().length).toBeGreaterThan(0);
+    expect(loadFeed().items.length).toBeGreaterThan(0);
     expect(loadSources().length).toBeGreaterThan(0);
   });
 
-  test("every engine on the board has rows in the priority list", () => {
-    const { board, rows } = loadOverview();
-    for (const b of board) {
-      expect(filterRows(priorityRows(rows), { ...none, engine: b.n }).length).toBeGreaterThan(0);
-    }
+  test("accepts what the daily task may write: quiet engines and CVEs without a score", () => {
+    const quiet = { n: "Redis", k: "NoSQL", s: "m", l: "Quiet", big: "", u: "", t: "8.12.2" };
+    expect(BoardItem.safeParse(quiet).success).toBe(true);
+    const unscored = RecentItem.parse({
+      id: "CVE-2026-11111",
+      e: "Redis",
+      prod: null,
+      t: "Example",
+      v: null,
+      vv: null,
+      n: false,
+      x: "",
+      f: "",
+      p: "2026-12-26",
+    });
+    expect(recentRows([unscored])[0]).toMatchObject({ score: null, v4: false, detail: "" });
   });
 
   test("selecting a vendor lists exactly the CVEs it is counted for", () => {
-    const items = loadRecent();
+    const items = loadFeed().items;
     for (const v of vendorCounts(items)) {
       const hits = filterRows(recentRows(items), { ...none, q: vendorQuery(v.name) });
       const names = new Set(items.filter((i) => vendorOf(i) === v.name).map((i) => i.id));
@@ -48,8 +60,10 @@ describe("overview logic", () => {
   });
 
   test("shared AWS rows show under both engines", () => {
-    const rows = priorityRows(loadOverview().rows).filter((r) => r.engine === "AWS RDS / Aurora");
-    expect(rows.length).toBeGreaterThan(0);
+    // Built here, not read from content/: the daily sync may drop any row.
+    const rows = priorityRows([
+      { e: "AWS RDS / Aurora", c: "AWS", id: "CVE-2026-11111", d: "", k: "", v: 7, f: "", p: "" },
+    ]);
     expect(filterRows(rows, { ...none, engine: "AWS Aurora" })).toEqual(rows);
     expect(filterRows(rows, { ...none, engine: "AWS RDS" })).toEqual(rows);
   });

@@ -6,22 +6,23 @@ import Overview from "../islands/Overview";
 import { url } from "../lib/base";
 import { loadSettings } from "../lib/config";
 import { isDemo } from "../lib/mode";
-import { loadOverview, loadRecent, loadSources } from "../lib/overview/load";
+import { loadFeed, loadOverview, loadSources } from "../lib/overview/load";
 
 // Home page: the "cvebase" artifact. Its data is real and reviewed (content/overview/),
 // so it carries no demo banner. The pages linked in the footer still run on demo data.
 const settings = loadSettings();
 const data = loadOverview();
-const recent = loadRecent();
+const feed = loadFeed();
 const sources = loadSources();
-const checkedLabel = `${new Intl.DateTimeFormat("en-GB", {
+const wib = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
   timeZone: "Asia/Jakarta",
-}).format(new Date(data.checked))} WIB`;
+});
+const label = (iso: string) => `${wib.format(new Date(iso))} WIB`;
 const pages = [
   ["/feed/", "Feed"],
   ["/products/", "Products"],
@@ -59,15 +60,15 @@ const pages = [
         </div>
       </nav>
       <main class="wrap">
-        <Overview client:load data={data} recent={recent} checkedLabel={checkedLabel} builtAt={Date.now()} />
+        <Overview client:load data={data} recent={feed.items} checkedLabel={label(data.checked)} recentLabel={label(feed.feed_time)} builtAt={Date.now()} />
       </main>
       <footer>
         <div class="wrap">
           {data.notes && <p>Limits of this check: {data.notes}</p>}
           <p>
-            Checked daily by Claude against <a href="https://github.com/CVEProject/cvelistV5">CVE.org records</a>, the
+            Reviewed by Claude against <a href="https://github.com/CVEProject/cvelistV5">CVE.org records</a>, the
             <a href="https://github.com/cisagov/kev-data">CISA known-exploited list</a> and vendor advisories. The 30-day
-            list is copied from CVE.org without review. RDS for Oracle is not covered here. Confirm versions on the vendor
+            list is copied from CVE.org every day, without review. RDS for Oracle is not covered here. Confirm versions on the vendor
             page before each change window.
           </p>
           <details>

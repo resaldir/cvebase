@@ -19,6 +19,7 @@ bun run dev             # http://localhost:4321
 | Command | Purpose |
 | --- | --- |
 | `bun run demo:generate [--scenario default\|stale\|source-error\|empty\|large] [--count N] [--seed S]` | Generate demo data, validated against the schemas. |
+| `bun run overview:collect` | Update the home page's 30-day CVE list from CVE.org and CISA (about 30 seconds). The deploy workflow runs it daily at 06:30 WIB. |
 | `bun run dev` | Dev server. |
 | `bun run build` / `bun run preview` | Build and serve from `/`. |
 | `bun run build:pages` / `bun run preview:pages` | Build and serve under the `/cvebase/` base path, as on GitHub Pages. |
@@ -40,6 +41,6 @@ See [TESTING.md](TESTING.md) for a page-by-page checklist.
 
 ## Demo deployment
 
-`.github/workflows/demo-pages.yml` builds the demo site and deploys it to GitHub Pages on every push to `main`. It can also be run manually from the Actions tab, where you can pick a scenario. To enable it, go to **Settings → Pages → Source** and choose **GitHub Actions**.
+`.github/workflows/demo-pages.yml` builds the site and deploys it to GitHub Pages every day at 06:30 WIB and on every push to `main`. It can also be run manually from the Actions tab, where you can pick a scenario. To enable it, go to **Settings → Pages → Source** and choose **GitHub Actions**.
 
 The site is public unless your organization uses GitHub Enterprise Cloud private Pages.
