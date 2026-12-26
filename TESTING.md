@@ -51,8 +51,8 @@ The IDs stay the same for the default seed, whenever you generate. Open them at 
 
 ## Overview (`/`)
 
-- [ ] No demo banner. The top shows the most urgent issue, the last check time, and how many engines need urgent patching.
-- [ ] If the check is over 36 hours old, an amber warning says so.
+- [ ] No demo banner. The top shows the most urgent issue, the last review time, when the CVE list was updated, and how many engines need urgent patching.
+- [ ] If the review is over 36 hours old, an amber warning says so.
 - [ ] Selecting an engine under "Status by engine" jumps to the search with that engine chosen.
 - [ ] Search, **Priority** / **Last 30 days**, the engine and risk dropdowns, and "Show more" change the list and the count.
 - [ ] Patch plan items open and close. "Show older changes" shows the rest.

@@ -93,6 +93,10 @@ export const RecentItem = z.strictObject({
 });
 export type RecentItem = z.infer<typeof RecentItem>;
 
-export const OverviewFeed = z.object({ items: z.array(RecentItem) });
+export const OverviewFeed = z.object({
+  /** When CVE.org last updated its list. */
+  feed_time: z.iso.datetime(),
+  items: z.array(RecentItem),
+});
 
 export const OverviewSources = z.array(z.strictObject({ title: z.string(), url: httpsUrl }));

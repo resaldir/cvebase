@@ -17,5 +17,5 @@ function read<T>(file: string, schema: z.ZodType<T>): T {
 }
 
 export const loadOverview = () => read("data.json", OverviewData);
-export const loadRecent = () => read("feed.json", OverviewFeed).items;
+export const loadFeed = () => read("feed.json", OverviewFeed);
 export const loadSources = () => read("sources.json", OverviewSources);

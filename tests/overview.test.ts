@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { loadOverview, loadRecent, loadSources } from "../src/lib/overview/load";
+import { loadFeed, loadOverview, loadSources } from "../src/lib/overview/load";
 import {
   filterRows,
   isStale,
@@ -19,7 +19,7 @@ const none = { q: "", engine: "", risk: "" } as const;
 describe("overview content", () => {
   test("committed files match the schemas", () => {
     expect(loadOverview().board.length).toBeGreaterThan(0);
-    expect(loadRecent().length).toBeGreaterThan(0);
+    expect(loadFeed().items.length).toBeGreaterThan(0);
     expect(loadSources().length).toBeGreaterThan(0);
   });
 
@@ -42,7 +42,7 @@ describe("overview content", () => {
   });
 
   test("selecting a vendor lists exactly the CVEs it is counted for", () => {
-    const items = loadRecent();
+    const items = loadFeed().items;
     for (const v of vendorCounts(items)) {
       const hits = filterRows(recentRows(items), { ...none, q: vendorQuery(v.name) });
       const names = new Set(items.filter((i) => vendorOf(i) === v.name).map((i) => i.id));
