@@ -55,7 +55,8 @@ function Linked({ text }: { text: string }) {
 
 function BoardRow({ item, onSelect }: { item: BoardItem; onSelect: () => void }) {
   const score = /^\d+\.\d$/.test(item.big) ? Number(item.big) : null;
-  const label = <Badge tone={item.s}>{item.l}</Badge>;
+  const tone = item.s === "m" ? "" : item.s;
+  const label = <Badge tone={tone}>{item.l}</Badge>;
   return (
     <div class="row st">
       <div>
@@ -71,7 +72,7 @@ function BoardRow({ item, onSelect }: { item: BoardItem; onSelect: () => void })
         {score === null ? (
           label
         ) : /^(Critical|High)/.test(item.l) ? (
-          <Badge tone={item.s}>{`${item.l} · ${item.big}`}</Badge>
+          <Badge tone={tone}>{`${item.l} · ${item.big}`}</Badge>
         ) : (
           <>
             <Badge tone={scoreTone(score)}>{`${scoreWord(score)} · ${item.big}`}</Badge>

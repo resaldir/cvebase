@@ -6,6 +6,11 @@ import { z } from "zod";
  */
 
 const isoDate = z.iso.date();
+/** The collector writes null when CVE.org has no value; the page reads it as "". */
+const textOrNull = z
+  .string()
+  .nullable()
+  .transform((v) => v ?? "");
 const httpsUrl = z.url({ protocol: /^https$/ });
 
 /** One engine in "Status by engine". */
@@ -14,8 +19,8 @@ export const BoardItem = z.strictObject({
   n: z.string().min(1),
   /** Engine kind. */
   k: z.string(),
-  /** Urgency: x = patch now, h = high, "" = normal. */
-  s: z.enum(["x", "h", ""]),
+  /** Urgency: x = patch now, h = high, m or "" = quiet. */
+  s: z.enum(["x", "h", "m", ""]),
   /** Label of the top issue. */
   l: z.string(),
   /** Top score, or other short text. */
@@ -75,10 +80,11 @@ export type OverviewData = z.infer<typeof OverviewData>;
 export const RecentItem = z.strictObject({
   id: z.string().regex(/^CVE-\d{4}-\d{4,}$/),
   e: z.string(),
-  prod: z.string(),
+  prod: textOrNull,
   t: z.string(),
   v: z.number().min(0).max(10).nullable(),
-  vv: z.string(),
+  /** CVSS version; empty when there is no score. */
+  vv: textOrNull,
   /** true when no login is needed. */
   n: z.boolean(),
   x: z.enum(["", "kev", "active", "poc"]),
