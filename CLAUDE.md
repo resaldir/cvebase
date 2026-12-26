@@ -24,12 +24,19 @@ The full spec is in BRIEF.md. The demo-stage instructions are in DEMO.md.
 | `src/islands/` | Preact islands: `Feed`, `Changes`, `Chart` (uPlot). |
 | `scripts/demo/` | The demo generator. Delete it, and the `DATA_MODE=demo` notices, once the real sync exists. |
 
+## Home page (overview)
+
+- `/` replicates the "cvebase" artifact (https://claude.ai/artifact/Pse7g7otAnQUrD77dtLYvk). `src/pages/index.astro` is the shell, `src/islands/Overview.tsx` the page, `src/lib/overview/logic.ts` the pure logic, `src/styles/overview.css` the artifact's CSS scoped to `.ov`.
+- Its data is **real and reviewed**, unlike the rest of the demo site: `content/overview/{data,feed,sources}.json`, committed, validated by `src/lib/schemas/overview.ts`. So `/` has no demo banner and no `[DEMO]` title.
+- It is a snapshot. Nothing syncs it with the artifact yet; to update, copy the artifact's `data.json` and `feed.json` over the files. After 36 hours the page warns that the check is old.
+- The CVE feed from BRIEF §6 lives at `/feed/`. Old `/?product=…` links redirect there.
+
 ## Conventions
 
-- `DATA_MODE=demo` (default) shows the demo banner and `[DEMO]` titles, and links NVD/CVE.org to example.com. The real build must set `DATA_MODE=live`.
+- `DATA_MODE=demo` (default) shows the demo banner and `[DEMO]` titles on every page except `/`, and links NVD/CVE.org to example.com. The real build must set `DATA_MODE=live`.
 - Demo data never gets committed (`data/` is gitignored in this stage). In phase 1, remove `data/` from `.gitignore`: the daily workflow commits it.
 - `.github/workflows/demo-pages.yml` is temporary. `daily.yml` (BRIEF §8) replaces it.
 - Times are stored in UTC and displayed in `settings.timezone`.
-- Severity colours come only from the `.sev-*` classes in `src/styles/global.css`.
+- Severity colours come only from the `.sev-*` classes in `src/styles/global.css` (`--sev-*-bar` for bars and charts). The overview uses its own `.bd` badges in `overview.css`.
 - Checks: `bun run typecheck && bun run lint && bun test`. Base-path check: `bun run build:pages && bun run preview:pages`.
 - Astro 7 needs Node ≥ 22.23.4 for `astro build`. Bun is the package manager, script runner and test runner.

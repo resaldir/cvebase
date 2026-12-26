@@ -57,7 +57,7 @@ const cveOrgLink = demo ? "https://example.com/demo/cve-org/" + cve.id : `https:
 
 <Layout title={cve.id} description={cve.summary}>
   <nav class="muted mb-3 text-sm" aria-label="Breadcrumb">
-    <a href={url("/")}>Feed</a> <span aria-hidden="true">/</span> <span class="mono">{cve.id}</span>
+    <a href={url("/feed/")}>Feed</a> <span aria-hidden="true">/</span> <span class="mono">{cve.id}</span>
   </nav>
 
   <header class="mb-6">

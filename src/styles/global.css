@@ -4,35 +4,43 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-head: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 }
 
 :root {
   --bg: #ffffff;
-  --bg-soft: #f6f7f9;
-  --bg-mute: #eef0f3;
-  --fg: #15181d;
-  --fg-soft: #4a5260;
-  --fg-mute: #6b7280;
-  --border: #e3e6ea;
-  --accent: #1d5fd1;
-  --accent-soft: #e8f0fd;
+  --bg-soft: #f4f4f2;
+  --bg-mute: #ececea;
+  --fg: #17181b;
+  --fg-soft: #4d5056;
+  --fg-mute: #5b5e64;
+  --border: #e3e3df;
+  --accent: #b50f2a;
+  --accent-soft: #fde8ea;
 
   /* Severity palette — used everywhere via .sev-* classes. Each pair passes WCAG AA. */
-  --sev-critical-bg: #7a1236;
-  --sev-critical-fg: #ffffff;
-  --sev-high-bg: #c2410c;
-  --sev-high-fg: #ffffff;
-  --sev-medium-bg: #fcd34d;
-  --sev-medium-fg: #3d2a00;
-  --sev-low-bg: #d1ecdb;
-  --sev-low-fg: #0f4a28;
-  --sev-none-bg: #e5e7eb;
-  --sev-none-fg: #374151;
+  --sev-critical-bg: #fde8ea;
+  --sev-critical-fg: #b50f2a;
+  --sev-high-bg: #fcefcf;
+  --sev-high-fg: #7d4b00;
+  --sev-medium-bg: #ececea;
+  --sev-medium-fg: #4d5056;
+  --sev-low-bg: #ececea;
+  --sev-low-fg: #4d5056;
+  --sev-none-bg: #ececea;
+  --sev-none-fg: #4d5056;
   --sev-unscored-bg: transparent;
   --sev-unscored-fg: #4b5563;
   --sev-unscored-border: #9ca3af;
+
+  /* Stronger tones for bars, stripes and charts. */
+  --sev-critical-bar: #7a1236;
+  --sev-high-bar: #c2410c;
+  --sev-medium-bar: #fcd34d;
+  --sev-low-bar: #d1ecdb;
+  --sev-none-bar: #e5e7eb;
 
   --kev-bg: #111827;
   --kev-fg: #fde047;
@@ -47,28 +55,35 @@
 }
 
 .dark {
-  --bg: #0f1216;
-  --bg-soft: #161a20;
-  --bg-mute: #1d222a;
-  --fg: #e7eaee;
-  --fg-soft: #b3bac5;
-  --fg-mute: #8b94a1;
-  --border: #2a313b;
-  --accent: #79a8ff;
-  --accent-soft: #1a2638;
+  --bg: #111214;
+  --bg-soft: #1b1d20;
+  --bg-mute: #26292d;
+  --fg: #f0f0ee;
+  --fg-soft: #b5b8bd;
+  --fg-mute: #a2a5ab;
+  --border: #292c30;
+  --accent: #ff8492;
+  --accent-soft: #421720;
 
-  --sev-critical-bg: #e0457b;
-  --sev-critical-fg: #1a0009;
-  --sev-high-bg: #fb8b4b;
-  --sev-high-fg: #2a0d00;
-  --sev-medium-bg: #f5cf55;
-  --sev-medium-fg: #2a1d00;
-  --sev-low-bg: #2f6d48;
-  --sev-low-fg: #e6fff0;
-  --sev-none-bg: #374151;
-  --sev-none-fg: #e5e7eb;
+  --sev-critical-bg: #421720;
+  --sev-critical-fg: #ff8492;
+  --sev-high-bg: #382b11;
+  --sev-high-fg: #f0bd5e;
+  --sev-medium-bg: #26292d;
+  --sev-medium-fg: #b5b8bd;
+  --sev-low-bg: #26292d;
+  --sev-low-fg: #b5b8bd;
+  --sev-none-bg: #26292d;
+  --sev-none-fg: #b5b8bd;
   --sev-unscored-fg: #b3bac5;
   --sev-unscored-border: #6b7280;
+
+  /* Stronger tones for bars, stripes and charts. */
+  --sev-critical-bar: #e0457b;
+  --sev-high-bar: #fb8b4b;
+  --sev-medium-bar: #f5cf55;
+  --sev-low-bar: #2f6d48;
+  --sev-none-bar: #374151;
 
   --kev-bg: #fde047;
   --kev-fg: #111827;
@@ -93,8 +108,27 @@ body {
   color: var(--fg);
 }
 
-a {
-  color: var(--accent);
+@layer base {
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  main :is(p, dd) a:not(.btn) {
+    text-decoration: underline;
+  }
+
+  h1,
+  h2,
+  .head {
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
 }
 
 :focus-visible {
@@ -108,10 +142,10 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 0.3em;
-    border-radius: 0.375rem;
+    border-radius: 4px;
     padding: 0.05rem 0.45rem;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.25rem;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
@@ -129,17 +163,17 @@ a {
     font-weight: 600;
   }
   /* Thin severity stripe on rows. */
-  .sev-bar-critical { background: var(--sev-critical-bg); }
-  .sev-bar-high { background: var(--sev-high-bg); }
-  .sev-bar-medium { background: var(--sev-medium-bg); }
-  .sev-bar-low { background: var(--sev-low-bg); }
-  .sev-bar-none { background: var(--sev-none-bg); }
+  .sev-bar-critical { background: var(--sev-critical-bar); }
+  .sev-bar-high { background: var(--sev-high-bar); }
+  .sev-bar-medium { background: var(--sev-medium-bar); }
+  .sev-bar-low { background: var(--sev-low-bar); }
+  .sev-bar-none { background: var(--sev-none-bar); }
   .sev-bar-unscored { background: var(--sev-unscored-border); }
 
   .badge {
     display: inline-flex;
     align-items: center;
-    border-radius: 9999px;
+    border-radius: 4px;
     padding: 0 0.5rem;
     font-size: 0.72rem;
     line-height: 1.25rem;
@@ -158,7 +192,7 @@ a {
   .card {
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
+    border-radius: 4px;
   }
   .muted { color: var(--fg-mute); }
   .soft { color: var(--fg-soft); }
@@ -167,7 +201,7 @@ a {
     background: var(--bg);
     color: var(--fg);
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: 4px;
     padding: 0.35rem 0.55rem;
     font-size: 0.875rem;
     min-height: 2.25rem;
@@ -179,7 +213,7 @@ a {
     border: 1px solid var(--border);
     background: var(--bg-soft);
     color: var(--fg);
-    border-radius: 0.5rem;
+    border-radius: 4px;
     padding: 0.35rem 0.75rem;
     font-size: 0.875rem;
     font-weight: 500;
@@ -191,7 +225,7 @@ a {
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--fg-soft);
-    border-radius: 9999px;
+    border-radius: 4px;
     padding: 0.15rem 0.65rem;
     font-size: 0.8rem;
     cursor: pointer;

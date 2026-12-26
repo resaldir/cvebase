@@ -1,0 +1,38 @@
+---
+import { url } from "../lib/base";
+import { loadSettings } from "../lib/config";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Marks a page that shows generated demo data. */
+  demo: boolean;
+}
+const { title, description, demo } = Astro.props;
+const { site } = loadSettings();
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{demo ? `[DEMO] ${title}` : title}</title>
+<meta name="description" content={description ?? site.description} />
+{demo && <meta name="robots" content="noindex" />}
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+<link rel="alternate" type="application/rss+xml" title={`${site.title} feed`} href={url("/feed.xml")} />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+/>
+<meta name="generator" content={Astro.generator} />
+<script is:inline>
+  // Apply the theme before first paint to avoid a flash.
+  (() => {
+    let t = null;
+    try { t = localStorage.getItem("theme"); } catch {}
+    const dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", dark);
+  })();
+</script>

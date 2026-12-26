@@ -1,34 +1,88 @@
 ---
-import Feed from "../islands/Feed";
-import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
+import "../styles/overview.css";
+import Head from "../components/Head.astro";
+import Overview from "../islands/Overview";
 import { url } from "../lib/base";
 import { loadSettings } from "../lib/config";
-import { loadLatest } from "../lib/data/repo";
-import { productMetas } from "../lib/site-data";
+import { isDemo } from "../lib/mode";
+import { loadOverview, loadRecent, loadSources } from "../lib/overview/load";
 
+// Home page: the "cvebase" artifact. Its data is real and reviewed (content/overview/),
+// so it carries no demo banner. The pages linked in the footer still run on demo data.
 const settings = loadSettings();
-const latest = loadLatest();
-const rows = settings.appSqli ? latest.rows : latest.rows.filter((r) => r.category !== "app_sqli");
+const data = loadOverview();
+const recent = loadRecent();
+const sources = loadSources();
+const checkedLabel = `${new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Asia/Jakarta",
+}).format(new Date(data.checked))} WIB`;
+const pages = [
+  ["/feed/", "Feed"],
+  ["/products/", "Products"],
+  ["/changes/", "Changes"],
+  ["/stats/", "Stats"],
+  ["/status/", "Status"],
+  ["/api/", "API"],
+] as const;
 ---
 
-<Layout wide>
-  <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
-    <div>
-      <h1 class="text-2xl font-bold tracking-tight">Database CVEs</h1>
-      <p class="muted text-sm">
-        Newest first. Only vulnerabilities in database engines, tooling and drivers on the
-        <a href={url("/products/")}>watchlist</a>.
-      </p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={settings.site.title} demo={false} />
+    <script is:inline define:vars={{ feed: url("/feed/") }}>
+      // The feed used to live here: keep old shared filter links working.
+      if (/[?&](q|product|vendor|category|severity|kev|epss|range|from|to|conf)=/.test(location.search)) {
+        location.replace(feed + location.search);
+      }
+    </script>
+  </head>
+  <body>
+    <div class="ov" id="top">
+      <nav aria-label="Main">
+        <div class="wrap">
+          <a class="home" href="#top" aria-label="cvebase, back to top">cvebase</a>
+          <a href="#status">Status</a>
+          <a href="#cves">CVEs</a>
+          <a href="#plan">Patch plan</a>
+          <a class="o" href="#news">Changes</a>
+          <a class="o" href="#vendors">Vendors</a>
+          <button type="button" class="theme" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.3A5.5 5.5 0 0 1 13.3 3.1 9 9 0 0 0 12 3Z"></path></svg>
+          </button>
+        </div>
+      </nav>
+      <main class="wrap">
+        <Overview client:load data={data} recent={recent} checkedLabel={checkedLabel} builtAt={Date.now()} />
+      </main>
+      <footer>
+        <div class="wrap">
+          {data.notes && <p>Limits of this check: {data.notes}</p>}
+          <p>
+            Checked daily by Claude against <a href="https://github.com/CVEProject/cvelistV5">CVE.org records</a>, the
+            <a href="https://github.com/cisagov/kev-data">CISA known-exploited list</a> and vendor advisories. The 30-day
+            list is copied from CVE.org without review. RDS for Oracle is not covered here. Confirm versions on the vendor
+            page before each change window.
+          </p>
+          <details>
+            <summary>Sources behind the priority list</summary>
+            <ul>{sources.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+          </details>
+          <p class="pages">
+            <span>{isDemo() ? "Other pages (demo data, not real vulnerabilities):" : "Other pages:"}</span>
+            {pages.map(([href, label]) => <a href={url(href)}>{label}</a>)}
+          </p>
+        </div>
+      </footer>
     </div>
-  </div>
-  <Feed
-    client:load
-    initialRows={rows}
-    shards={latest.shards}
-    total={latest.total}
-    products={productMetas()}
-    timeZone={settings.timezone}
-    generatedAt={latest.generated_at}
-    appSqli={settings.appSqli}
-  />
-</Layout>
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

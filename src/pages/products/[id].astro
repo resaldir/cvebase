@@ -29,7 +29,7 @@ const total = cves.length;
 const kevCount = cves.filter((c) => c.kev).length;
 const criticals = rows.filter((r) => r.severity === "CRITICAL").slice(0, 5);
 const SHOW = 50;
-const feedLink = url(`/?product=${product.id}&range=all`);
+const feedLink = url(`/feed/?product=${product.id}&range=all`);
 ---
 
 <Layout title={product.name} description={`CVEs affecting ${product.name}.`}>

@@ -1,0 +1,102 @@
+[
+ {
+  "title": "Oracle security update, December 2026",
+  "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+ },
+ {
+  "title": "Oracle security update, November 2026",
+  "url": "https://www.oracle.com/security-alerts/cspunov2026.html"
+ },
+ {
+  "title": "Oracle Critical Patch Update, October 2026",
+  "url": "https://www.oracle.com/security-alerts/cpuoct2026.html"
+ },
+ {
+  "title": "Oracle Critical Patch Update, July 2026",
+  "url": "https://www.oracle.com/it/security-alerts/cpujul2026.html"
+ },
+ {
+  "title": "Censys advisory: CVE-2026-127507",
+  "url": "https://censys.com/advisory/cve-2026-127507/"
+ },
+ {
+  "title": "AWS 2026-166: Babelfish for Aurora PostgreSQL",
+  "url": "https://aws.amazon.com/security/security-bulletins/2026-166-aws/"
+ },
+ {
+  "title": "AWS 2026-165: Babelfish for PostgreSQL",
+  "url": "https://aws.amazon.com/security/security-bulletins/2026-165-aws/"
+ },
+ {
+  "title": "AWS 2026-039: Aurora PostgreSQL wrappers",
+  "url": "https://aws.amazon.com/security/security-bulletins/2026-039-aws"
+ },
+ {
+  "title": "AWS 2026-006: RDS and Aurora MySQL, MariaDB",
+  "url": "https://aws.amazon.com/security/security-bulletins/2026-006-AWS"
+ },
+ {
+  "title": "ElastiCache: CVEs addressed",
+  "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/cve.html"
+ },
+ {
+  "title": "RDS for MySQL versions",
+  "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
+ },
+ {
+  "title": "PostgreSQL 18.7 release, 12 Nov 2026",
+  "url": "https://www.postgresql.org/about/news/p-3442/"
+ },
+ {
+  "title": "PostgreSQL 18.6 release, 13 Aug 2026",
+  "url": "https://www.postgresql.org/about/news/postgresql-186-1711-1615-1519-1424-and-19-beta-3-released-3365/"
+ },
+ {
+  "title": "psqlODBC advisory: CVE-2026-159039",
+  "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-f5r8-8qp3-3jpr"
+ },
+ {
+  "title": "SQL Server update KB5136060",
+  "url": "https://support.microsoft.com/kb/5136060"
+ },
+ {
+  "title": "Rapid7: March 2026 Patch Tuesday",
+  "url": "https://www.rapid7.com/blog/post/em-patch-tuesday-march-2026"
+ },
+ {
+  "title": "MongoDB Server CVEs, 10 Nov 2026",
+  "url": "https://smartscope.blog/en/blog/mongodb-server-25-vulnerabilities-cve-2026-120803-120828-2026/"
+ },
+ {
+  "title": "CSA Singapore: CVE-2026-82067",
+  "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-122/"
+ },
+ {
+  "title": "Redis 8.12.2 release",
+  "url": "https://github.com/redis/redis/releases/tag/8.12.2"
+ },
+ {
+  "title": "Redis security advisory, 5 May 2026",
+  "url": "https://redis.io/blog/security-advisory-cve202623479-cve202625243-cve-2026-25588-cve202625589-cve-2026-23631/"
+ },
+ {
+  "title": "Redis advisory: CVE-2026-81934",
+  "url": "https://redis.io/blog/security-advisory-cve-2026-81934"
+ },
+ {
+  "title": "Canadian Centre for Cyber Security AV26-423",
+  "url": "https://cyber.gc.ca/en/alerts-advisories/redis-security-advisory-av26-423"
+ },
+ {
+  "title": "Couchbase security alerts",
+  "url": "https://www.couchbase.com/alerts/"
+ },
+ {
+  "title": "SecurityWeek: October 2026 CPU",
+  "url": "https://securityweek.com/oracle-patches-over-1200-vulnerabilities-with-october-2026-cpu"
+ },
+ {
+  "title": "cve.now technology lists",
+  "url": "https://cve.now/tech"
+ }
+]
