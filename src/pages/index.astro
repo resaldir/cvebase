@@ -60,15 +60,15 @@ const pages = [
         </div>
       </nav>
       <main class="wrap">
-        <Overview client:load data={data} recent={feed.items} checkedLabel={label(data.checked)} recentLabel={label(feed.feed_time)} builtAt={Date.now()} />
+        <Overview client:load data={data} recent={feed.items} checkedLabel={label(data.checked)} recentLabel={label(feed.feed_time)} recentAt={feed.feed_time} builtAt={Date.now()} />
       </main>
       <footer>
         <div class="wrap">
           {data.notes && <p>Limits of this check: {data.notes}</p>}
           <p>
-            Reviewed by Claude against <a href="https://github.com/CVEProject/cvelistV5">CVE.org records</a>, the
+            The status, priority list and patch plan are reviewed by Claude against <a href="https://github.com/CVEProject/cvelistV5">CVE.org records</a>, the
             <a href="https://github.com/cisagov/kev-data">CISA known-exploited list</a> and vendor advisories. The 30-day
-            list is copied from CVE.org every day, without review. RDS for Oracle is not covered here. Confirm versions on the vendor
+            list and the "Most urgent" picks come from CVE.org and CISA every day, without review. RDS for Oracle is not covered here. Confirm versions on the vendor
             page before each change window.
           </p>
           <details>

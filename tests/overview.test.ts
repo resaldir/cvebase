@@ -3,6 +3,7 @@ import { loadFeed, loadOverview, loadSources } from "../src/lib/overview/load";
 import {
   filterRows,
   isStale,
+  mostUrgent,
   nextRelease,
   priorityRows,
   recentRows,
@@ -66,6 +67,70 @@ describe("overview logic", () => {
     ]);
     expect(filterRows(rows, { ...none, engine: "AWS Aurora" })).toEqual(rows);
     expect(filterRows(rows, { ...none, engine: "AWS RDS" })).toEqual(rows);
+  });
+
+  describe("mostUrgent", () => {
+    const cve = (n: number, over: Partial<RecentItem> = {}): RecentItem => ({
+      id: `CVE-2026-1000${n}`,
+      e: "Redis",
+      prod: "Redis",
+      t: "Example flaw",
+      v: 5,
+      vv: "3.1",
+      n: false,
+      x: "",
+      f: "",
+      p: "2026-12-20",
+      ...over,
+    });
+    const order = (items: RecentItem[]) =>
+      mostUrgent(items, [])?.rows.map((r) => Number(r.id.slice(-1)));
+
+    test("ranks exploitation, then severity, then no login, then score", () => {
+      expect(
+        order([
+          cve(1, { v: 7.5, n: true }),
+          cve(2, { v: 9.9 }),
+          cve(3, { v: 9.1, n: true }),
+          cve(4, { v: 6, x: "poc" }),
+          cve(5, { v: null, x: "kev" }),
+        ]),
+      ).toEqual([5, 4, 3, 2, 1]);
+      expect(order([cve(1, { v: null }), cve(2, { v: 2 })])).toEqual([2, 1]);
+    });
+
+    test("a reviewed exploit label raises a CVE but never lowers it", () => {
+      const review = (id: string, x?: string) => ({
+        ...{ e: "Redis", c: "NoSQL", id, d: "", k: "", v: 5, f: "", p: "" },
+        ...(x ? { x } : {}),
+      });
+      const raised = mostUrgent(
+        [cve(1, { v: 9.9 }), cve(2)],
+        [review("CVE-2026-10002", "Exploited (reported)")],
+      );
+      expect(raised?.rows[0]).toMatchObject({
+        id: "CVE-2026-10002",
+        exploit: "Exploited (reported)",
+      });
+      expect(raised?.headline).toBe("Redis CVE-2026-10002: attacks reported, medium");
+      const kept = mostUrgent([cve(1, { x: "kev" })], [review("CVE-2026-10001", "Public PoC")]);
+      expect(kept?.rows[0]?.exploit).toBe("Exploited (CISA KEV)");
+    });
+
+    test("headline names related tools and states only known facts", () => {
+      const top = (over: Partial<RecentItem>) => mostUrgent([cve(1, over)], [])?.headline;
+      expect(top({ e: "PostgreSQL", prod: "AIDB", v: 9.2, n: true })).toBe(
+        "AIDB (PostgreSQL) CVE-2026-10001: critical, no login needed",
+      );
+      expect(top({ v: null })).toBe("Redis CVE-2026-10001");
+      expect(mostUrgent([], [])).toBeNull();
+    });
+
+    test("does not reorder the list it is given", () => {
+      const items = [cve(1), cve(2, { v: 9 })];
+      mostUrgent(items, []);
+      expect(items.map((i) => i.id)).toEqual(["CVE-2026-10001", "CVE-2026-10002"]);
+    });
   });
 
   test("splitAction keeps the first sentence and collects unique CVE IDs", () => {

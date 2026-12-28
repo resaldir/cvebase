@@ -75,6 +75,9 @@ footer ul{columns:2 300px;column-gap:36px}footer li{margin-bottom:7px;break-insi
 @media(max-width:600px){.wrap{padding:0 16px}nav a.o{display:none}nav .wrap{gap:14px}nav a{font-size:14px}.hero{padding-top:26px}section{padding-top:42px}.row,.cve,.act summary,.chg li{padding-inline:0}.act summary{grid-template-columns:minmax(0,1fr) 20px}.act .bd{grid-column:1;justify-self:start}.act .t{grid-column:1}.act summary::after{grid-column:2;grid-row:1}.act .more{padding:6px 0 16px}.chg li{grid-template-columns:minmax(0,1fr)}.cal{grid-template-columns:minmax(0,1fr);padding:0;gap:14px}.link{padding:0}.ctl select{flex:1 1 140px}.ctl button{flex:1 1 40%;white-space:nowrap}}
 
 /* Site additions that are not in the artifact. */
+.rev{background:var(--soft);padding:14px 16px;border-radius:4px;margin:16px 0}.rev>b{font-weight:600}.rev p{color:var(--mute);font-size:15px}.rev .meta{margin-top:10px}
+.nb{white-space:nowrap}
+@media(max-width:760px){.row.st{grid-template-columns:minmax(min-content,1fr) auto}}
 .theme{display:inline-grid;place-items:center;width:36px;height:44px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer}.theme:hover{color:var(--ink)}
 .pages{display:flex;flex-wrap:wrap;gap:4px 18px}
 }

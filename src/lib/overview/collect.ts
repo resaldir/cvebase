@@ -90,6 +90,10 @@ function exploitationOf(containers: Container[]): "poc" | "active" | "" {
   return found === "poc" || found === "active" ? found : "";
 }
 
+/** At most 160 characters, cut between words. */
+const shorten = (text: string) =>
+  text.length <= 160 ? text : `${text.slice(0, 160).replace(/\s+\S*$/, "")}…`;
+
 /** One row of the 30-day list, or null when the CVE is withdrawn, untracked or older than `since`. */
 export function toRecentItem(
   record: CveJson,
@@ -122,13 +126,14 @@ export function toRecentItem(
     prod: first.product ?? "",
     t:
       cna.title ||
-      description
-        .replace(/\s+/g, " ")
-        .replace(
-          /^Vulnerability in the (.*?) component of Oracle Database Server.*/,
-          "Vulnerability in the $1 component",
-        )
-        .slice(0, 160),
+      shorten(
+        description
+          .replace(/\s+/g, " ")
+          .replace(
+            /^Vulnerability in the (.*?) component of Oracle Database Server.*/,
+            "Vulnerability in the $1 component",
+          ),
+      ),
     v: score?.score ?? null,
     vv: score?.version ?? "",
     n: ["/AV:N/", "/PR:N/"].every((m) => score?.vector.includes(m)),

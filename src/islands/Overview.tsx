@@ -6,6 +6,7 @@ import {
   isStale,
   type ListRow,
   type Mode,
+  mostUrgent,
   nextRelease,
   priorityRows,
   type Risk,
@@ -27,6 +28,8 @@ type Props = {
   checkedLabel: string;
   /** The same for the 30-day list, which updates on its own. */
   recentLabel: string;
+  /** When CVE.org last updated the 30-day list. */
+  recentAt: string;
   /** Build time; replaced by the visitor's clock after mount. */
   builtAt: number;
 };
@@ -95,7 +98,7 @@ function ResultRow({ row }: { row: ListRow }) {
         <span class="k">
           {row.engine}
           {row.detail && row.detail !== row.engine ? ` · ${row.detail}` : ""}
-          {row.fix ? ` · Fix: ${row.fix}` : ""}
+          {row.fix ? ` · ${row.fix.startsWith("Affects") ? "" : "Fix: "}${row.fix}` : ""}
         </span>
       </div>
       <div class="bds">
@@ -139,7 +142,14 @@ function PlanItem({ action }: { action: Action }) {
   );
 }
 
-export default function Overview({ data, recent, checkedLabel, recentLabel, builtAt }: Props) {
+export default function Overview({
+  data,
+  recent,
+  checkedLabel,
+  recentLabel,
+  recentAt,
+  builtAt,
+}: Props) {
   const [now, setNow] = useState(builtAt);
   const [mode, setMode] = useState<Mode>("key");
   const [q, setQ] = useState("");
@@ -161,6 +171,7 @@ export default function Overview({ data, recent, checkedLabel, recentLabel, buil
     () => ({ key: priorityRows(data.rows), new: recentRows(recent) }),
     [data.rows, recent],
   );
+  const urgent = useMemo(() => mostUrgent(recent, data.rows), [recent, data.rows]);
   const vendors = useMemo(() => vendorCounts(recent), [recent]);
   const rows = useMemo(
     () => filterRows(lists[mode], { q, engine, risk }),
@@ -168,6 +179,8 @@ export default function Overview({ data, recent, checkedLabel, recentLabel, buil
   );
   const limit = page + extra;
   const stale = isStale(data.checked, now);
+  const listStale = isStale(recentAt, now);
+  const critical = recent.filter((r) => r.v !== null && r.v >= 9).length;
   const today = new Date(now);
   const maxVendor = vendors[0]?.total ?? 1;
 
@@ -187,27 +200,51 @@ export default function Overview({ data, recent, checkedLabel, recentLabel, buil
   return (
     <>
       <header class="hero">
-        <p class="lab">{stale ? "Most urgent at the last check" : "Most urgent today"}</p>
-        <h1>{data.headline}</h1>
-        <p class="sum">{data.summary}</p>
-        {stale && (
+        <p class="lab">Most urgent new CVE, last 30 days</p>
+        <h1>
+          {(urgent?.headline ?? "No new CVEs in the last 30 days")
+            .split(/(CVE-\d{4}-\d{4,}:?)/)
+            .map((part, i) =>
+              i % 2 ? (
+                <span key={part} class="nb">
+                  {part}
+                </span>
+              ) : (
+                part
+              ),
+            )}
+        </h1>
+        {urgent && <p class="sum">{urgent.summary}</p>}
+        {listStale && (
           <p class="warn" role="alert">
-            {`The review on this page is from ${checkedLabel}, so newer issues may be missing from it. The 30-day CVE list is from ${recentLabel}.`}
+            {`The CVE list has not updated since ${recentLabel}, so newer issues may be missing.`}
           </p>
         )}
         <div class="meta">
           <span>
-            Last reviewed <b>{checkedLabel}</b>
+            Updated <b>{recentLabel}</b>
           </span>
           <span>
-            CVE list updated <b>{recentLabel}</b>
-          </span>
-          <span>
-            <b>{`${data.board.filter((b) => b.s === "x").length} of ${data.board.length}`}</b>{" "}
-            engines need urgent patching
+            <b>{recent.length}</b> new CVEs, <b>{critical}</b> critical
           </span>
         </div>
       </header>
+
+      {urgent && (
+        <section id="urgent">
+          <h2>Most urgent now</h2>
+          <p class="sub">
+            Picked automatically every day from CVE.org and CISA: exploited first, then severity,
+            then whether a login is needed. Exploit reports found in the last review count too. Only
+            CVEs published in the last 30 days are ranked.
+          </p>
+          <div class="list">
+            {urgent.rows.map((r) => (
+              <ResultRow key={r.id} row={r} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section id="status">
         <h2>Status by engine</h2>
@@ -215,6 +252,24 @@ export default function Overview({ data, recent, checkedLabel, recentLabel, buil
           The highest-priority issue for each engine and the version that fixes it. Select an engine
           to list all its CVEs.
         </p>
+        {stale && (
+          <p class="warn" role="alert">
+            {`The status, priority list and patch plan were last reviewed on ${checkedLabel}, so newer issues may be missing from them.`}
+          </p>
+        )}
+        <div class="rev">
+          <b>{data.headline}</b>
+          <p>{data.summary}</p>
+          <div class="meta">
+            <span>
+              Last reviewed <b>{checkedLabel}</b>
+            </span>
+            <span>
+              <b>{`${data.board.filter((b) => b.s === "x").length} of ${data.board.length}`}</b>{" "}
+              engines need urgent patching
+            </span>
+          </div>
+        </div>
         <div class="hd" aria-hidden="true">
           <span>Engine and CVE</span>
           <span>Upgrade to</span>
@@ -302,7 +357,9 @@ export default function Overview({ data, recent, checkedLabel, recentLabel, buil
 
       <section id="plan">
         <h2>Patch plan</h2>
-        <p class="sub">Most urgent first. Open an item for the reason and workarounds.</p>
+        <p class="sub">
+          {`Most urgent first, as reviewed on ${checkedLabel}. Open an item for the reason and workarounds.`}
+        </p>
         <div class="list">
           {data.actions.map((a) => (
             <PlanItem key={a.t} action={a} />
