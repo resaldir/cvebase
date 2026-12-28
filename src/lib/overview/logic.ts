@@ -103,6 +103,68 @@ export function recentRows(items: RecentItem[]): ListRow[] {
   });
 }
 
+export type Urgent = { headline: string; summary: string; rows: ListRow[] };
+
+/** "AIDB (PostgreSQL)" for a related tool, plain "SQL Server" for the engine itself. */
+const productName = ({ e, prod }: RecentItem) =>
+  !prod || prod.toLowerCase().includes(e.toLowerCase()) ? e : `${prod} (${e})`;
+
+/** Exploited first, then public exploit code, then nothing known. */
+const exploitRank = (label: string) => (label.startsWith("Exploited") ? 2 : label ? 1 : 0);
+
+/**
+ * The most urgent CVEs of the 30-day list, by fixed rules: known exploitation, then severity
+ * (critical, high, ...), then no login needed, then score, then newest.
+ *
+ * CISA's exploitation field is often set once on release day and not updated, so a reviewed
+ * exploit label fills the gap. It can only raise a CVE, never lower it.
+ */
+export function mostUrgent(
+  items: RecentItem[],
+  reviewed: OverviewData["rows"],
+  limit = 5,
+): Urgent | null {
+  const labels = new Map(reviewed.map((r) => [r.id, r.x ?? ""]));
+  const band = (v: number | null) => (v === null ? 0 : v >= 9 ? 3 : v >= 7 ? 2 : 1);
+  const ranked = items
+    .map((item) => {
+      const own = EXPLOIT[item.x];
+      const review = labels.get(item.id) ?? "";
+      return { item, exploit: exploitRank(review) > exploitRank(own) ? review : own };
+    })
+    .sort(
+      (a, b) =>
+        exploitRank(b.exploit) - exploitRank(a.exploit) ||
+        band(b.item.v) - band(a.item.v) ||
+        Number(b.item.n) - Number(a.item.n) ||
+        (b.item.v ?? 0) - (a.item.v ?? 0) ||
+        b.item.p.localeCompare(a.item.p) ||
+        a.item.id.localeCompare(b.item.id),
+    )
+    .slice(0, limit);
+  const top = ranked[0];
+  if (!top) return null;
+
+  const { item, exploit } = top;
+  const facts = [
+    exploit.includes("reported")
+      ? "attacks reported"
+      : exploitRank(exploit) === 2
+        ? "exploited"
+        : exploit
+          ? "public exploit code"
+          : "",
+    item.v === null ? "" : scoreWord(item.v).toLowerCase(),
+    item.n ? "no login needed" : "",
+  ].filter(Boolean);
+  const score = item.v === null ? "It has no score yet" : `It scores ${item.v.toFixed(1)}`;
+  return {
+    headline: `${productName(item)} ${item.id}${facts.length ? `: ${facts.slice(0, 2).join(", ")}` : ""}`,
+    summary: `${item.t.replace(/\.?\s*$/, ".")} ${score} and was published on ${shortDate(item.p)}.`,
+    rows: ranked.map((r) => ({ ...(recentRows([r.item])[0] as ListRow), exploit: r.exploit })),
+  };
+}
+
 /** Search text that selects one vendor in the 30-day list. */
 export const vendorQuery = (name: string) => `vendor: ${name}`;
 
